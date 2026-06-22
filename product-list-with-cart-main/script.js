@@ -1,6 +1,6 @@
 let products=[];
 
-let cart=[];
+let cart = localStorage.getItem("product.id") ? JSON.parse(localStorage.getItem("product.id")) : [ ]
 
 
 async function getProducts(){
@@ -8,6 +8,7 @@ async function getProducts(){
 const response=await fetch("data.json");
 
 products=await response.json();
+
 
 displayProducts();
 
@@ -218,19 +219,31 @@ const count = cart.reduce(
 (total,item)=>total + item.quantity,
 0
 );
-
-document.getElementById(
-"cartCount"
-).textContent = count;
-
-
-document.getElementById(
+getElementById(
 
 "totalPrice"
 
 ).textContent=
 
 "$"+total.toFixed(2);
+
+}
+
+
+
+document.getElementById(
+"cartCount"
+).textContent = count;
+
+
+function increase(id){
+
+const item=cart.find(
+
+product=>product.id===id
+
+);
+
 
 }
 
@@ -279,15 +292,12 @@ displayProducts();
 }
 
 
+document.getElementById("confirmBtn")
+.addEventListener("click", function(){
 
-document.getElementById(
-"confirmBtn"
-).addEventListener(
-"click",
+const confirmBtn = this;
 
-function(){
-
-if(cart.length===0){
+if(cart.length === 0){
 
 alert("Cart is empty");
 
@@ -297,16 +307,24 @@ return;
 
 if(confirm("Confirm Order?")){
 
-alert("Order Successful");
+confirmBtn.textContent = "Order Successful ";
 
-cart=[];
+confirmBtn.disabled = true;
+
+cart = [];
 
 displayCart();
 
 displayProducts();
 
-}
+setTimeout(function(){
+
+confirmBtn.textContent = "Confirm Order";
+
+confirmBtn.disabled = false;
+
+},3000);
 
 }
 
-);
+});
